@@ -60,8 +60,22 @@ def overview_student():
     overview = cursor.fetchall()
     print (overview)
 
+# def a delete_student()
+# delete a specific record from sqlite
+def delete_student():
+    student_id = entry_id.get()
+    cursor.execute('SELECT * from DB_student where db_student_id = ?',(student_id,))
+    delete = cursor.fetchall()
+    cursor.execute('DELETE from DB_student where db_student_id = ?',(student_id,))
+    conn.commit() 
+    print('Following row is delete:', delete)
+
 # new botton Overview
 botton_overview = tk.Button(root, text='Overview', command=overview_student)
 botton_overview.pack(pady=25)
+
+# new button Delete
+button_delete = tk.Button(root, text='Delete', command=delete_student)
+button_delete.pack(pady=30)
 
 root.mainloop() #must be put to the end of programming code
